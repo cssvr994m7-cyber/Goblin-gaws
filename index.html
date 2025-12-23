@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Goblin Gaws</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+  <style>
+    body { margin:0; background:black; }
+  </style>
+</head>
+<body>
+
+<script>
+class GameScene extends Phaser.Scene {
+  create() {
+    this.player = this.physics.add.rectangle(60, 100, 16, 16, 0x00ff00);
+    this.player.body.setCollideWorldBounds(true);
+
+    this.platforms = this.physics.add.staticGroup();
+    this.platforms.create(240, 260).setScale(30, 1).refreshBody();
+    this.physics.add.collider(this.player, this.platforms);
+
+    this.cursors = this.input.keyboard.createCursorKeys();
+  }
+
+  update() {
+    if (this.cursors.left.isDown) this.player.body.setVelocityX(-160);
+    else if (this.cursors.right.isDown) this.player.body.setVelocityX(160);
+    else this.player.body.setVelocityX(0);
+
+    if (this.cursors.up.isDown && this.player.body.onFloor())
+      this.player.body.setVelocityY(-350);
+  }
+}
+
+new Phaser.Game({
+  type: Phaser.AUTO,
+  width: 480,
+  height: 270,
+  physics: { default: "arcade", arcade: { gravity: { y: 900 } } },
+  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+  scene: GameScene
+});
+</script>
+
+</body>
+</html>
